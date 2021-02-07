@@ -7,9 +7,13 @@ A dead dam is a dam who only has daughters in the herd or has been dead for a lo
 import { deadDamList, openDatastream } from 'nmr-datastream';
 
 (async () => {
-  datastream = await openDatastream('./path/to/your/datastream');
+  try {
+    const datastream = await openDatastream('./path/to/your/datastream');
 
-  console.log(deadDamList(datastream));
+    console.log(deadDamList(datastream));
+  } catch (e) {
+    console.error(e);
+  }
 })();
 ```
 
