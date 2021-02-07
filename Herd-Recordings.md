@@ -5,15 +5,20 @@ Overview of each sampling date including total animals and animals in milk. Also
 import { herdRecordings, openDatastream } from 'nmr-datastream';
 
 (async () => {
-  datastream = await openDatastream('./path/to/your/datastream');
+  try {
+    const datastream = await openDatastream('./path/to/your/datastream');
 
-  console.log(herdRecordings(datastream));
+    console.log(herdRecordings(datastream));
+  } catch (e) {
+    console.error(e);
+  }
 })();
 ```
 ### Returns
 Returns an array of objects containing the following information:
 
 ```js
+{
     date: Date,
     totalAnimals: number,
     cowsInMilk: number,
@@ -31,4 +36,5 @@ Returns an array of objects containing the following information:
     bulkLactosePercentage: number, // As above
     herdProductionBase: number, // 000000
     bulkSCC: number, // 000
+}
 ```
