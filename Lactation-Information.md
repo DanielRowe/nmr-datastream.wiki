@@ -5,9 +5,13 @@ A lactation overview relevant to each cow, including 305 day qualifying lactatio
 import { lactationList, openDatastream } from 'nmr-datastream';
 
 (async () => {
-  const datastream = await openDatastream('./path/to/your/datastream');
+  try {
+    const datastream = await openDatastream('./path/to/your/datastream');
 
-  console.log(lactationList(datastream));
+    console.log(lactationList(datastream));
+  } catch (e) {
+    console.log(e);
+  }
 })();
 ```
 
