@@ -21,6 +21,7 @@ import { deadDamList, openDatastream } from 'nmr-datastream';
 Returns an array of objects with the following information:
 
 ```ts
+{
   name: string,
   breed: string,  // Code (e.g. 01) - Will return look up in due course.
   identity: string, // Type identified below.
@@ -38,4 +39,5 @@ Returns an array of objects with the following information:
     fatPercentage: number, // +/-00.00
     proteinPercentage: number, // +/-00.00
   }
+}
 ```
