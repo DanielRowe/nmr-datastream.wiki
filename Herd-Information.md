@@ -5,9 +5,13 @@ Basic herd information including farm address, herd prefix and number. Mainly in
 import { herdInformation, openDatastream } from 'nmr-datastream';
 
 (async () => {
-  datastream = await openDatastream('./path/to/your/datastream');
+  try {
+    const datastream = await openDatastream('./path/to/your/datastream');
 
-  console.log(herdInformation(datastream));
+    console.log(herdInformation(datastream));
+  } catch (e) {
+    console.error(e);
+  }
 })();
 ```
 
@@ -19,7 +23,8 @@ Most are self explanatory - some are no longer in use but values are there shoul
 See pages 7 / 8 on the Datastream Spec PDF should you need to find out more.
 
 ```js
-address: {
+{
+  address: {
     line1: string,
     line2: string,
     line3: string,
@@ -46,4 +51,5 @@ address: {
     herdWatchMember: string,
     cellCountMember: string,
   }
+}
 ```
