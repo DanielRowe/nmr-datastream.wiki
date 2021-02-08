@@ -65,9 +65,9 @@ Returns an array with the following objects - Each cow should only have one of t
     assumed: boolean,
     calves: [{
       breed: string,
-      identity: string,
-      identityType: string | undefined,
-      identityAuthentic: boolean,
+      id: string,
+      idType: string | undefined,
+      authenticID: boolean,
       sex: string,
     }]
   }],
