@@ -1,6 +1,9 @@
 Events relevant to each cow, including milk recording results, services, latest calving, lactation overview and other relevant health events.
 
-_Filtering feature on road map_
+### Params
+You can pass an optional parameter for an `afterDate` to filter out events prior to your desired capture date.
+
+`afterDate` must be Date object.
 
 ### Usage
 ```js
