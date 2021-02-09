@@ -1,4 +1,9 @@
 # NMR-Datastream Converter
+![CI](https://github.com/danielrowe/nmr-datastream/workflows/CI/badge.svg)  [![codecov](https://codecov.io/gh/DanielRowe/nmr-datastream/branch/master/graph/badge.svg?token=7BIRS3MA7F)](https://codecov.io/gh/DanielRowe/nmr-datastream) [![Maintainability](https://api.codeclimate.com/v1/badges/d0cd4d562aa4ad5ec02a/maintainability)](https://codeclimate.com/github/DanielRowe/nmr-datastream/maintainability) [![Known Vulnerabilities](https://snyk.io/test/github/DanielRowe/nmr-datastream/badge.svg?targetFile=package.json)](https://snyk.io/test/github/DanielRowe/nmr-datastream?targetFile=package.json) ![Licence](https://img.shields.io/github/license/danielrowe/nmr-datastream) 
+
+![Dependencies](https://img.shields.io/david/danielrowe/nmr-datastream) ![Dev Dependencies](https://img.shields.io/david/dev/danielrowe/nmr-datastream) 
+
+
 
 Datastreams are provided by milk recording companies (in the UK) including NMR and CIS, and are updated following each milk recording session.
 
@@ -26,26 +31,26 @@ A datastream file will contain the following information:
   - [Installation & set up](#installation)
   - [Convert everything to JSON](#convert-to-json)
 - [API](#api)
-  - Basic Functions
+  - [Basic Functions](#api)
     - [openDatastream](#openDatastream)
     - [herdInformation](#herdInformation)
     - [herdRecordings](#herdRecordings)
     - [cowList](#cowList)
     - [statementInformation](#statementInformation)
-    - services
-    - samples
-    - healthEvents
-    - otherEvents
-    - calvings
-    - currentLactationInformation
+    - [services](#services)
+    - [samples](#samples)
+    - [healthEvents](#healthEvents)
+    - [otherEvents](#otherEvents)
+    - [calvings](#calvings)
+    - [currentLactationInformation](#currentLactationInformation)
     - [lactationList](#lactationList)
     - [bullList](#bullList)
     - [deadDamList](#deadDamList)
-    - cowListComplete
-    - toJSON
+    - [cowListComplete](#cowListComplete)
+    - [toJSON](#toJSON)
     - findCowInformation
   - [Utils](#utils)
-    - [toDate](#utils-todate)
+    - [toDate](#todate)
     - breedCodeToText
     - breedCodeToBCMS
 - [Issues / Feature Requests](#issues-and-feature-requests)
@@ -185,8 +190,173 @@ This function finds *dead dams* from the datastream and returns them as a useful
 *array* 
 [See Wiki for more](https://github.com/DanielRowe/nmr-datastream/wiki/Dead-Dam-List)
 
-## Utils
-## Utils toDate
+## Services
+`services(datastream (string))`
+
+A complete array of all services from the datastream file, containing only the cows line number and service information.
+
+**Returns:** *array of objects*
+```js
+{
+  DSIdentifier: string,  // See Wiki for further info
+  liveFlag: string, // See Wiki (DSIdentifier Page) for further info
+  lineNumber: number,
+  date: Date,
+  authenticService: boolean,
+  sireBreed: string,
+  sireIdentity: string, // See Wiki -> ID Types for further info
+  sireIDType: string,
+  authenticSire: boolean,
+  pdStatus: string, // Not Diagnosed, Not Pregnant or Pregnant
+}
+```
+## Samples
+`samples(datastream (string))`
+
+A complete array of all samples from the datastream file, containing only the cows line number and service information.
+
+**Returns:** *array of objects*
+```js
+{
+  DSIdentifier: string, // See wiki for further info
+  liveFlag: string, // See Wiki (DSIdentifier Page) for further info
+  lineNumber: number,
+  date: Date,
+  timesMilked: number,
+  milkYield: number, // 000.0
+  butterfatPercentage: number, //00.00
+  proteinPercentage: number, // As above
+  lactosePercentage: number, // As above
+  scc: number, // (x10^3)
+  estimatedRemark: string | boolean, // false, 'Fat / Protein / Lactose Estimated', 'Full Estimate (Absent)', 'Full Estimate (Sick)'
+  noSample: string | boolean, // false, 'No Sample', 'Spilt', 'Sour', 'Dirty', 'Abnormal'
+}
+```
+
+## healthEvents
+`healthEvents(datastream (string))`
+
+A complete array of all health events from the datastream file, containing the cows line number, event type and date.
+
+Health events only include mastitis, lameness and sickness events.
+
+**Returns** *array of objects*
+```js
+{
+  DSIdentifier: string, // See wiki for more info
+  liveFlag: string, // See wiki (same page as above)
+  lineNumber: number,
+  date: Date,
+  eventType: string,
+}
+```
+
+## otherEvents
+`otherEvents(datastream (string))`
+
+A complete array of all other events from the datastream file, containing the cows line number, event type and date.
+
+Other events including deaths, sales, abortions, barren, dry, sucking and 1x milking, but none covered by healthEvents.
+
+**Returns** *array of objects*
+```js
+{
+  DSIdentifier: string, // See wiki for more info
+  liveFlag: string, // See wiki (same page as above)
+  lineNumber: number,
+  date: Date,
+  eventType: string,
+}
+```
+
+## Calvings
+`calvings(datastream (string))`
+
+A complete array of all calvings from the datastream file, containing only the cows line number and calving information.
+
+**Returns:** *array of objects*
+```js
+{
+  DSIdentifier: string, // See wiki for more info
+  lineNumber: number,
+  date: Date,
+  assumed: boolean,
+  // Sire information MIGHT not be included if not on datastream.
+  sireBreed: string,
+  sireID: string,
+  sireIDType: string, // See wiki for more info
+  sireAuthenticID: boolean,
+  calves: [
+    {
+      breed:string,
+      id: string,
+      idType: string, // See wiki for more info
+      authenticID: boolean,
+      sex: string
+    }
+  ],
+}
+```
+
+## currentLactationInformation
+`currentLactationInformation(datastream (string))`
+
+A complete array of data of the current lactation from the datastream file, containing only the cows line number and relevant information.
+
+**Returns** *array of objects*
+```js
+{
+  DSIdentifier: string, // See wiki for more info
+  liveFlag: string, // See wiki for more info
+  lineNumber: number,
+  lactationDays: number, // 000
+  totalMilkKG: number, // 00000.0
+  totalFatKG: number, // 000.00
+  totalProteinKG: number, // as above
+  totalLactoseKG: number,  // as above
+  totalFatPercentage: number, // 00.00
+  totalProteinPercentage: number, // as above
+  totalLactosePercentage: number, // as above
+  totalValue: number, // value of milk
+  averagePPL: number,
+  seasonalityApplied: boolean,
+  averageSCC: number,
+}
+```
+## cowListComplete
+`cowListComplete(datastream (string))`
+
+A list of all the cows from the datastream with all relevant information including milk samples, services, events, lactations and general cow information combined.
+
+This function combines the [cowList](#cowList), [lactationsList](#lactationList) and [statementInformation](#statementInformation).
+
+[Refer to the Wiki](https://github.com/DanielRowe/nmr-datastream/wiki/) for the previously mentioned functions to determine information returned.
+
+**Returns** *Array*
+
+## toJSON
+`toJSON(datastream (string), cowListComplete(boolean))`
+
+Converts your datastream file to a single output in a JSON like format.
+
+**Params:**
+datastream *(string)* - String of datastream contents <br />cowListComplete *(boolean - Default: false)* - True to use cowListComplete rather than separate the information.
+
+**Returns** *Object*
+```js
+{
+  herdInformation: object // See herdInformation function
+  herdRecordings: array // See herdRecordings function
+  cows: array // See cowList function
+  lactations: array // If not using cowCompleteList. Uses lactationList function
+  statementInformation: array // If not using cowCompleteList. Uses statementInformation function
+  bulls: array // If in datastream. See bullList function for more info
+  deadDams: array // If in datastream. See deadDams function for more info
+}
+```
+
+# Utils
+## toDate
 `utils.toDate(YYMMDD)`
 
 Simple converter from string date format commonly used within the datastream of `YYMMDD` to a date object.
@@ -198,12 +368,12 @@ Any date after 1980 currently becomes post 2000.
 # Issues and Feature Requests
 Feel free to submit issues and enhancement requests.
 
-These are handled through Github Issues.
+These are handled through [Github Issues](https://github.com/DanielRowe/nmr-datastream/issues).
 
 # Get in Touch
 I'd love to hear from you if you're using this! Drop me an email [hello@danrowe.me](hello@danrowe.me)
 
-# Contributing
+# Contributing  [![contributions welcome](https://img.shields.io/badge/contributions-welcome-brightgreen.svg?style=flat)](https://github.com/danielrowe/nmr-datastream/issues)
 Please refer to each project's style and contribution guidelines for submitting patches and additions. In general, we follow the "fork-and-pull" Git workflow.
 
 - Fork the repo on GitHub
