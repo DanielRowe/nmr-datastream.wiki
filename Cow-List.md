@@ -4,7 +4,16 @@ Returns a list of all the cows in the datastream document.
 
 Called using a function similar to bellow.
 
-_Filtering to come_
+### Params
+Use of parameters is fully optional but allows you to filter results as you need.
+| Param | Value | Description |
+|------|------|---------------|
+|isYoungstock| true / false | Allows you to filter out youngstock, true will output just youngstock, and false only cows.
+|dateOfBirth | date | Filters any animal born after date specified |
+|dateEnteredHerd | date | Filters any animal who entered herd after date specified |
+|inHerd | true / false | Allows you to filter animals who remain in the herd (not sold or died) |
+|breedCode| string | Filters by breed code - See breed code wiki page for available codes |
+|sireIdentity| string | Filter by sireIdentity - a string of the identity used for the bull in the datastream |
 
 ### Usage
 ```js
